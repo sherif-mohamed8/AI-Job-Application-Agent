@@ -19,7 +19,7 @@
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.2,
       "position": [
-        64,
+        96,
         144
       ],
       "id": "4e4df431-6bdd-4ba7-b009-c5094c5ad053",
@@ -55,8 +55,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
       "position": [
-        768,
-        48
+        784,
+        304
       ],
       "id": "f79f0665-eeae-4c19-924b-aad3dba803de",
       "name": "Google Gemini Chat Model"
@@ -64,11 +64,11 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=I’m an Artificial Intelligence engineer, interested in Machine Learning, Data Analysis, and Product Innovation.\n\nPlease find only the similar jobs in the {{ $json.text }} to me inand for each job, mark it as:\n\nuseful: yes if it aligns with Artificial Intelligence, Machine Learning, Data Analysis, or Product Innovation\n\nuseful: no if it’s not directly related\n\ni Want you to answer with this format only, no more words but :\n\" job: \" everything about the job, Useful:yes\" if it is relevant \n\"job: \" everything about the job, Useful:no\" if it is not relevant",
+        "text": "=I'm an Artificial Intelligence engineer, interested in Machine Learning, Data Analysis, and Product Innovation.\n\nThe text below may hold one job listing or several. Go through EVERY listing on its own and mark it:\n\nUseful:yes if it aligns with Artificial Intelligence, Machine Learning, Data Analysis, or Product Innovation\nUseful:no if it is not directly related\n\nAnswer with this format only, one block per listing, and no other words:\n\njob: [job title and company]\nTo: [recipient name and email address, copied exactly]\n[everything else the listing says]\nUseful:yes or Useful:no\n\nNever merge two listings into one block.\n\nListings:\n{{ $json.text }}",
         "messages": {
           "messageValues": [
             {
-              "message": "you are a job classifier "
+              "message": "You are a job classifier."
             }
           ]
         },
@@ -77,7 +77,7 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.7,
       "position": [
-        880,
+        784,
         144
       ],
       "id": "0b755575-1648-4eae-860c-2e1ffb3109b2",
@@ -91,7 +91,7 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        608,
+        544,
         144
       ],
       "id": "b86872dc-6dfe-489b-81a5-795c24298bea",
@@ -124,7 +124,7 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
-        1344,
+        1392,
         144
       ],
       "id": "a09ca374-7fdd-4bca-acb4-ae91651d499c",
@@ -138,7 +138,7 @@
       "typeVersion": 1,
       "position": [
         144,
-        512
+        752
       ],
       "id": "ca1d5564-f2b0-4f42-b409-d41683d81f5c",
       "name": "Google Gemini Chat Model1"
@@ -146,15 +146,11 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=I want you Write a professional job application that Says the next :\n\"\"\"\nHello [Author's name], \n\nMy name is [YOUR NAME]\nI am writing to express my strong interest in applying for a position as an [Job name] at [Company Name]. I’m passionate about applying cutting-edge technologies to solve real-world problems and drive innovation — and I believe my skills and background align closely with your needs.\n\nI am currently pursuing a Bachelor's degree in Artificial Intelligence at Menoufia University. My expertise covers machine learning, deep learning, computer vision, and natural language processing, and I am proficient in Python, TensorFlow, PyTorch, OpenCV, and Scikit-learn.\n\ni Read About your job offer which says [ Everything useful you can get from the text]\n\n\nit'd be an honor to me to apply in you beloved company\n\nMy Email: your.email@example.com\nMy phone number : +20XXXXXXXXXX\n\nThank you so much \n\ncheers,\n[YOUR NAME]\n\"\"\"\n\nExtract every information that in the []  from the text : {{ $json.text }} ",
+        "text": "=Write a professional job application email that follows this template:\n\"\"\"\nHello [Recipient's name],\n\nMy name is YOUR NAME. I am writing to express my strong interest in the [Job title] position at [Company name]. I'm passionate about applying cutting-edge technologies to solve real-world problems and drive innovation, and I believe my skills and background align closely with your needs.\n\nI hold a Bachelor's degree in Artificial Intelligence from Menoufia University (2026). My expertise covers machine learning, deep learning, computer vision, and natural language processing, and I am proficient in Python, TensorFlow, PyTorch, OpenCV, and Scikit-learn.\n\nI read your job post, which says [the useful details you can get from the listing].\n\nIt would be an honor to join your company.\n\nEmail: your.email@example.com\nPhone: +20XXXXXXXXXX\n\nThank you for your time.\n\nBest regards,\nYOUR NAME\n\"\"\"\n\nFill in every part between [ ] from this one listing. If the recipient's name is missing, write \"Hello Hiring Team,\". Do not add skills or facts that are not in the template or the listing.\n\nListing:\n{{ $json.text }}",
         "messages": {
           "messageValues": [
             {
-              "message": "you are a Professional job application agent, every word you say will be encluded in the email that will be sent, try not to show that you are an ai."
-            },
-            {
-              "type": "AIMessagePromptTemplate",
-              "message": "don't ever say anything except the words in the begging , never say okay i will do or anything but the email content"
+              "message": "You write job application emails. Reply with the finished email text only: no introduction, no notes, no quotation marks around it and no brackets left in it."
             }
           ]
         },
@@ -163,8 +159,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.7,
       "position": [
-        336,
-        448
+        144,
+        592
       ],
       "id": "91b2d376-4717-4095-bd6b-59cfcb7c6b0c",
       "name": "Basic LLM Chain1"
@@ -172,7 +168,7 @@
     {
       "parameters": {
         "content": "## Handle the data",
-        "height": 280,
+        "height": 432,
         "width": 1520,
         "color": 4
       },
@@ -187,16 +183,19 @@
     },
     {
       "parameters": {
-        "sendTo": "={{ $json.text }}",
-        "subject": "Job application",
+        "sendTo": "your.email@example.com",
+        "subject": "=[TEST for {{ $json.text.trim() }}] Job application",
+        "emailType": "text",
         "message": "={{ $('Basic LLM Chain1').item.json.text }}",
-        "options": {}
+        "options": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1360,
-        448
+        1264,
+        592
       ],
       "id": "24f8f920-43d4-4712-af43-c16c011c0956",
       "name": "Gmail"
@@ -204,14 +203,14 @@
     {
       "parameters": {
         "content": "## Generate the Email",
-        "height": 340,
+        "height": 416,
         "width": 1520,
         "color": 3
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
         48,
-        352
+        496
       ],
       "typeVersion": 1,
       "id": "a2ada351-754d-43d4-b12d-25c8e582dc0e",
@@ -220,7 +219,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Extract the email address from the following message. If there is no email address, respond with ‘Not found’, if there is more than one, Get the first one only.\n\nMessage:{{ $('Filter').item.json.text }}",
+        "text": "=Extract the email address from the following message. If there is no email address, respond with: Not found. If there is more than one, get the first one only.\n\nMessage:\n{{ $('Filter').item.json.text }}",
         "messages": {
           "messageValues": [
             {
@@ -233,8 +232,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.7,
       "position": [
-        816,
-        448
+        560,
+        592
       ],
       "id": "2ebfb7d1-1133-4557-9f70-b26889ee9a20",
       "name": "Basic LLM Chain2"
@@ -246,26 +245,81 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
       "position": [
-        1136,
-        544
+        560,
+        752
       ],
       "id": "a417e301-d959-4aab-b6be-c5b64e675e4c",
       "name": "Google Gemini Chat Model2"
     },
     {
       "parameters": {
-        "content": "## Job applying Agent\n- Gets the message whose subject is \"JOBS!!\" from my Gmail inbox and processes it until it becomes a useful job application",
-        "height": 100,
+        "content": "## Job applying Agent\nReads the email whose subject is \"JOBS!!\", keeps the relevant jobs and writes an application for each one.\n\n**Test mode:** the Gmail node sends everything to my own inbox. To go live, set **To** to `{{ $json.text.trim() }}`.",
+        "height": 160,
         "width": 960
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         336,
-        -96
+        -160
       ],
       "id": "110ec58f-09a8-4ee5-a371-b025a6cb0100",
       "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "// The model can return several listings in one answer.\n// Turn every listing into its own item, so each one keeps its own verdict and address.\nconst out = [];\n$input.all().forEach((item, index) => {\n  const answer = String(item.json.text ?? '');\n  const blocks = answer.split(/(?=^[^\\w\\n]*job\\s*:)/im);\n  for (const block of blocks) {\n    const verdict = block.match(/useful\\s*:\\s*(yes|no)/i);\n    if (!/^[^\\w\\n]*job\\s*:/i.test(block) || !verdict) continue;\n    const listing = block.slice(0, verdict.index).replace(/^[\\s\"]+|[\\s\",]+$/g, '');\n    out.push({\n      json: { text: `${listing}\\nUseful:${verdict[1].toLowerCase()}` },\n      pairedItem: { item: index },\n    });\n  }\n});\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        144
+      ],
+      "id": "5b1f7f0e-6f0b-4a55-9a0c-0d6b1c3f7a11",
+      "name": "One item per job"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2f4a3b8-0b1d-4f0e-9d53-7a1e5d2c9b01",
+              "leftValue": "={{ $json.text.trim() }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "c2f4a3b8-0b1d-4f0e-9d53-7a1e5d2c9b02",
+              "leftValue": "={{ $('Filter').item.json.text }}",
+              "rightValue": "={{ $json.text.trim() }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        592
+      ],
+      "id": "7c0a6a52-93a1-4b7e-8a5d-2f1f0c5e6b22",
+      "name": "Valid address"
     }
   ],
   "pinData": {},
@@ -318,7 +372,7 @@
       "main": [
         [
           {
-            "node": "Filter",
+            "node": "One item per job",
             "type": "main",
             "index": 0
           }
@@ -362,7 +416,7 @@
       "main": [
         [
           {
-            "node": "Gmail",
+            "node": "Valid address",
             "type": "main",
             "index": 0
           }
@@ -375,6 +429,28 @@
           {
             "node": "Basic LLM Chain2",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per job": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid address": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
             "index": 0
           }
         ]
