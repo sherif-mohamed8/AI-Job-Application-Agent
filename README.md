@@ -200,16 +200,9 @@ graph TD
 
 ## 🖼️ Screenshots
 
-> [!NOTE]
-> Replace the placeholders below with actual screenshots of your workflow and sent applications.
+The full workflow after a successful run:
 
-| Workflow Canvas | Classifier Output |
-|---|---|
-| `![Workflow](./screenshots/workflow.jpeg)` | `![Classifier Screenshot](./screenshots/classifier-output.png)` |
-
-| Generated Cover Letter | Sent Email |
-|---|---|
-| `![Cover Letter Screenshot](./screenshots/cover-letter.png)` | `![Sent Email Screenshot](./screenshots/sent-email.png)` |
+![n8n workflow after a successful run](./workflow.jpeg)
 
 ![divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
 
@@ -231,7 +224,7 @@ graph TD
 ```text
 Hello Sarah Martinez,
 
-My name is Ahmed Noshy. I am writing to express my strong interest in
+My name is [Your Name]. I am writing to express my strong interest in
 applying for a position as a Data Analyst at City Pulse Tech. I'm
 passionate about applying cutting-edge technologies to solve real-world
 problems and drive innovation — and I believe my skills and background
@@ -254,7 +247,7 @@ My phone number: +20XXXXXXXXXX
 Thank you so much.
 
 Cheers,
-Ahmed.
+[Your Name]
 ```
 
 ![divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
@@ -430,9 +423,9 @@ See [`LICENSE`](./LICENSE) for full details.
 **Sherif Mohamed**
 
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sherif-mohamed8)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](www.linkedin.com/in/sherif-mohamed8)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sherif-mohamed8)
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sherif-mohamed8.vercel.app/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](sherif.mohamed82004@gmail.com)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sherif.mohamed82004@gmail.com)
 
 <sub>⭐ If you found this project useful, consider giving it a star!</sub>
 
