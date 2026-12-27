@@ -1,0 +1,389 @@
+{
+  "name": "Job Applying Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "subject:JOBS!!"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        144
+      ],
+      "id": "4e4df431-6bdd-4ba7-b009-c5094c5ad053",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "772e4ab6-1cf2-4428-8441-aa77b762a772",
+              "name": "text",
+              "value": "={{ $json.text.split(\"--------------------------------------------------------------------------\").last().split(\"************\") }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        144
+      ],
+      "id": "f8637174-ddf5-4cee-a141-53178b2b18d2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        768,
+        48
+      ],
+      "id": "f79f0665-eeae-4c19-924b-aad3dba803de",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=I’m an Artificial Intelligence engineer, interested in Machine Learning, Data Analysis, and Product Innovation.\n\nPlease find only the similar jobs in the {{ $json.text }} to me inand for each job, mark it as:\n\nuseful: yes if it aligns with Artificial Intelligence, Machine Learning, Data Analysis, or Product Innovation\n\nuseful: no if it’s not directly related\n\ni Want you to answer with this format only, no more words but :\n\" job: \" everything about the job, Useful:yes\" if it is relevant \n\"job: \" everything about the job, Useful:no\" if it is not relevant",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "you are a job classifier "
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        880,
+        144
+      ],
+      "id": "0b755575-1648-4eae-860c-2e1ffb3109b2",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        608,
+        144
+      ],
+      "id": "b86872dc-6dfe-489b-81a5-795c24298bea",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7d9c5acd-7025-4442-b974-65538bf40853",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "Useful:yes",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        144
+      ],
+      "id": "a09ca374-7fdd-4bca-acb4-ae91651d499c",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        512
+      ],
+      "id": "ca1d5564-f2b0-4f42-b409-d41683d81f5c",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=I want you Write a professional job application that Says the next :\n\"\"\"\nHello [Author's name], \n\nMy name is [YOUR NAME]\nI am writing to express my strong interest in applying for a position as an [Job name] at [Company Name]. I’m passionate about applying cutting-edge technologies to solve real-world problems and drive innovation — and I believe my skills and background align closely with your needs.\n\nI am currently pursuing a Bachelor's degree in Artificial Intelligence at Menoufia University. My expertise covers machine learning, deep learning, computer vision, and natural language processing, and I am proficient in Python, TensorFlow, PyTorch, OpenCV, and Scikit-learn.\n\ni Read About your job offer which says [ Everything useful you can get from the text]\n\n\nit'd be an honor to me to apply in you beloved company\n\nMy Email: your.email@example.com\nMy phone number : +20XXXXXXXXXX\n\nThank you so much \n\ncheers,\n[YOUR NAME]\n\"\"\"\n\nExtract every information that in the []  from the text : {{ $json.text }} ",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "you are a Professional job application agent, every word you say will be encluded in the email that will be sent, try not to show that you are an ai."
+            },
+            {
+              "type": "AIMessagePromptTemplate",
+              "message": "don't ever say anything except the words in the begging , never say okay i will do or anything but the email content"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        336,
+        448
+      ],
+      "id": "91b2d376-4717-4095-bd6b-59cfcb7c6b0c",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "content": "## Handle the data",
+        "height": 280,
+        "width": 1520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "f10fb135-842b-4186-89ff-e40a7198103a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.text }}",
+        "subject": "Job application",
+        "message": "={{ $('Basic LLM Chain1').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1360,
+        448
+      ],
+      "id": "24f8f920-43d4-4712-af43-c16c011c0956",
+      "name": "Gmail"
+    },
+    {
+      "parameters": {
+        "content": "## Generate the Email",
+        "height": 340,
+        "width": 1520,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "a2ada351-754d-43d4-b12d-25c8e582dc0e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract the email address from the following message. If there is no email address, respond with ‘Not found’, if there is more than one, Get the first one only.\n\nMessage:{{ $('Filter').item.json.text }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "you are a text extractor, extract only what you are meant to extract only!"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        816,
+        448
+      ],
+      "id": "2ebfb7d1-1133-4557-9f70-b26889ee9a20",
+      "name": "Basic LLM Chain2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        544
+      ],
+      "id": "a417e301-d959-4aab-b6be-c5b64e675e4c",
+      "name": "Google Gemini Chat Model2"
+    },
+    {
+      "parameters": {
+        "content": "## Job applying Agent\n- Gets the message whose subject is \"JOBS!!\" from my Gmail inbox and processes it until it becomes a useful job application",
+        "height": 100,
+        "width": 960
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -96
+      ],
+      "id": "110ec58f-09a8-4ee5-a371-b025a6cb0100",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

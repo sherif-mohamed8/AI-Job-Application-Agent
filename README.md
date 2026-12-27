@@ -5,7 +5,7 @@
 ### An Autonomous AI Agent That Reads Your Job Leads, Filters What Matters, and Applies For You
 
 [![n8n](https://img.shields.io/badge/n8n-workflow-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](https://n8n.io)
-[![Gemini](https://img.shields.io/badge/Google%20Gemini-2.0%20Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
+[![Gemini](https://img.shields.io/badge/Google%20Gemini-LLM-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![LangChain](https://img.shields.io/badge/LangChain-AI%20Agent-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](#)
 [![Gmail](https://img.shields.io/badge/Gmail-Automated-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](#license)
@@ -92,7 +92,7 @@ Splits the raw email body on a divider line and a set of asterisks, turning one 
 Converts that array into **separate n8n items** — one item per job listing — so each can be processed independently downstream.
 
 #### 4️⃣ Basic LLM Chain — Job Classifier
-> **Node:** `Basic LLM Chain` (+ `Google Gemini Chat Model`, `gemini-2.0-flash-001`)
+> **Node:** `Basic LLM Chain` (+ `Google Gemini Chat Model`)
 
 For each listing, the agent is prompted as a **"job classifier"** with a fixed candidate profile (AI / Machine Learning / Data Analysis / Product Innovation). It returns the original job text annotated with either:
 
@@ -114,12 +114,12 @@ Keeps only the items whose text **contains `Useful:yes`**, discarding everything
 ### 🔴 Stage 2 — Generate the Email
 
 #### 6️⃣ Basic LLM Chain1 — Application Writer
-> **Node:** `Basic LLM Chain1` (+ `Google Gemini Chat Model1`, `gemini-2.0-flash-001`)
+> **Node:** `Basic LLM Chain1` (+ `Google Gemini Chat Model1`)
 
 Prompted as a **"professional job application agent"**, this chain writes a complete, ready-to-send cover letter for the filtered job listing — filling in the job title, company name, and a personalized line referencing details pulled from the original posting. A strict system instruction forces it to output **only the email body**, with no AI commentary.
 
 #### 7️⃣ Basic LLM Chain2 — Recipient Extractor
-> **Node:** `Basic LLM Chain2` (+ `Google Gemini Chat Model2`, `gemini-2.0-flash-001`)
+> **Node:** `Basic LLM Chain2` (+ `Google Gemini Chat Model2`)
 
 A second, narrowly-scoped chain re-reads the original filtered listing and is prompted purely as a **"text extractor"**: pull out the recipient's email address (or return `Not found` if none exists).
 
@@ -171,13 +171,13 @@ graph TD
 
     subgraph Classify["🧠 Classification Layer"]
         C1[Split into listings]
-        C2[Gemini 2.0 Flash<br/>Job Classifier]
+        C2[Google Gemini<br/>Job Classifier]
         C3[Filter: Useful:yes]
     end
 
     subgraph Generate["✍️ Generation Layer"]
-        G1[Gemini 2.0 Flash<br/>Application Writer]
-        G2[Gemini 2.0 Flash<br/>Email Extractor]
+        G1[Google Gemini<br/>Application Writer]
+        G2[Google Gemini<br/>Email Extractor]
     end
 
     subgraph Output["📤 Delivery"]
@@ -267,9 +267,10 @@ Cheers,
 3. Click **Workflows → Import from File**.
 4. Select `Job_Applying_Agent.json`.
 5. Open the **Gmail Trigger** and **Gmail** nodes and select/create your **Gmail OAuth2** credential.
-6. Open each **Google Gemini Chat Model** node and select/create your **Google Gemini (PaLM) API** credential.
-7. Update the Gmail Trigger's search filter and the classifier prompt's target profile to match your own criteria (see [Customization](#-customization)).
-8. Save and **activate** the workflow.
+6. Open each **Google Gemini Chat Model** node and select/create your **Google Gemini (PaLM) API** credential, then pick a model that is currently available.
+7. Open **Basic LLM Chain1** and replace `[YOUR NAME]`, the email and the phone number with your own.
+8. Update the Gmail Trigger's search filter and the classifier prompt's target profile to match your own criteria (see [Customization](#-customization)).
+9. Save and **activate** the workflow.
 
 ![divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
 
@@ -316,12 +317,7 @@ job-applying-agent/
 │
 ├── Job_Applying_Agent.json     # n8n workflow export (import this into n8n)
 ├── README.md                   # Project documentation (this file)
-│
-├── screenshots/                 # Optional: workflow & output screenshots
-│   ├── workflow-canvas.png
-│   ├── classifier-output.png
-│   ├── cover-letter.png
-│   └── sent-email.png
+├── workflow.jpeg               # Screenshot of the workflow after a successful run
 │
 └── LICENSE                      # MIT License
 ```
@@ -337,7 +333,7 @@ job-applying-agent/
 | 🧠 **Prompt Engineering** | Role-based system prompts for classification, writing, and extraction |
 | 🔀 **Data Transformation** | Splitting digest text into discrete, processable items |
 | 🧹 **Conditional Filtering** | Rule-based filtering on AI-generated labels |
-| 🔗 **Multi-Model Integration** | Google Gemini (`gemini-2.0-flash-001`) via LangChain nodes in n8n |
+| 🔗 **Multi-Model Integration** | Google Gemini via LangChain nodes in n8n |
 | 🧩 **No-Code / Low-Code Automation** | Entire agent built visually in n8n |
 
 ![divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
